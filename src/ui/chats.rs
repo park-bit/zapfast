@@ -2541,7 +2541,6 @@ mod tests {
                     ui,
                     &palette,
                     &message,
-                    message.timestamp,
                     conversation::Marks { starred: true },
                     &mut actions,
                 );
