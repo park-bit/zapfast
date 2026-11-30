@@ -1,0 +1,20 @@
+name: Lock probe
+on:
+  push:
+    branches: [scratch/lock-probe-2]
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Resolve Cargo.lock
+        run: cargo metadata --format-version 1 > /dev/null
+      - name: Upload lock
+        uses: actions/upload-artifact@v7
+        with:
+          name: lock-probe
+          path: Cargo.lock
