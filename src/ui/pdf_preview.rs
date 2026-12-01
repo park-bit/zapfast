@@ -118,6 +118,7 @@ fn header(
                             actions,
                             ui.available_width(),
                             preview.has_selection(),
+                            preview.search_open(),
                         )
                     },
                 );
@@ -303,6 +304,7 @@ fn main_row(
                 actions,
                 (SEARCH_BAR_WIDTH * search_t).round(),
                 false,
+                preview.search_open(),
             );
         }
         if wide && preview.has_selection() {
@@ -324,6 +326,7 @@ fn search_widgets(
     actions: &mut Vec<Action>,
     width: f32,
     copy: bool,
+    interactive: bool,
 ) {
     ui.allocate_ui_with_layout(
         vec2(width.max(72.0), 32.0),
@@ -394,6 +397,7 @@ fn search_widgets(
             let mut query = preview.query().to_owned();
             let search = egui::TextEdit::singleline(&mut query)
                 .id(PreviewState::search_id())
+                .interactive(interactive)
                 .hint_text(crate::i18n::gettext(locale, "Find in PDF"))
                 .desired_width(ui.available_width().max(72.0))
                 .show(ui)
